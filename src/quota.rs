@@ -104,7 +104,7 @@ impl ProviderSnapshot {
 }
 
 /// Farbstufe des Verbrauchs, abgeleitet vom ANGEZEIGTEN (gerundeten) Wert:
-/// < 80 % normal, ab 80 % gelb (Warning), bei 100 % rot (Critical).
+/// < 80 % normal, ab 80 % gelb (Warning), ab 95 % rot (Critical).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UsageLevel {
     Normal,
@@ -115,7 +115,7 @@ pub enum UsageLevel {
 #[must_use]
 pub fn usage_level(percent_used: f64) -> UsageLevel {
     match percent_used.round() as i64 {
-        100.. => UsageLevel::Critical,
+        95.. => UsageLevel::Critical,
         80.. => UsageLevel::Warning,
         _ => UsageLevel::Normal,
     }
@@ -152,7 +152,9 @@ mod common_model_tests {
     fn usage_level_thresholds_round_before_compare() {
         assert_eq!(usage_level(79.4), UsageLevel::Normal);
         assert_eq!(usage_level(79.5), UsageLevel::Warning); // rundet auf 80
-        assert_eq!(usage_level(99.6), UsageLevel::Critical); // rundet auf 100
+        assert_eq!(usage_level(94.4), UsageLevel::Warning);
+        assert_eq!(usage_level(94.5), UsageLevel::Critical); // rundet auf 95
+        assert_eq!(usage_level(99.6), UsageLevel::Critical);
         assert_eq!(usage_level(100.0), UsageLevel::Critical);
         assert_eq!(usage_level(0.0), UsageLevel::Normal);
     }

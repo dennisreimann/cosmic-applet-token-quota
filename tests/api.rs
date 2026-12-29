@@ -21,7 +21,7 @@ async fn bearer_style_sends_prefixed_header() {
     fetch_bytes_at(&client, &url, "k1", AuthStyle::Bearer)
         .await
         .expect("ok");
-    mock.assert_hits(1);
+    mock.assert_calls(1);
 }
 
 #[tokio::test]
@@ -36,7 +36,7 @@ async fn plain_style_sends_raw_header_without_bearer() {
     fetch_bytes_at(&client, &url, "k2", AuthStyle::Plain)
         .await
         .expect("ok");
-    mock.assert_hits(1);
+    mock.assert_calls(1);
 }
 
 #[tokio::test]
@@ -53,7 +53,7 @@ async fn no_retry_on_401() {
         .unwrap_err();
     assert!(!err.retryable);
     assert!(err.message.contains("401"));
-    mock.assert_hits(1);
+    mock.assert_calls(1);
 }
 
 #[test]

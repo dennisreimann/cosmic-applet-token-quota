@@ -9,7 +9,7 @@ in the panel — for multiple providers side by side:
 
 Each provider contributes its logo plus colored percentage segments
 (consumed share, counting up; normal < 80 %, warning ≥ 80 %, critical at
-100 %). The popup lists every configured provider with relative reset
+95 %). The popup lists every configured provider with relative reset
 times; a settings window (own binary, opened from the popup) manages the
 provider list and API keys.
 

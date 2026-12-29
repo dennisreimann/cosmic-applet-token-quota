@@ -89,8 +89,8 @@ fn provider_panel_segments_opencode_three_windows() {
     assert_eq!(segs[0].1, UsageLevel::Normal);
     assert_eq!(segs[2].1, UsageLevel::Warning); // 85% >= 80
     assert_eq!(segs[4].1, UsageLevel::Normal);
-    // 100% → Critical:
-    let segs = provider_panel_segments(&psnap(16.0, 85.0, 100.0));
+    // 95% → Critical:
+    let segs = provider_panel_segments(&psnap(16.0, 85.0, 95.0));
     assert_eq!(segs[4].1, UsageLevel::Critical);
 }
 
@@ -228,6 +228,8 @@ fn usage_level_direct_on_used_values() {
     force_en();
     assert_eq!(usage_level(79.4), UsageLevel::Normal);
     assert_eq!(usage_level(85.0), UsageLevel::Warning);
+    assert_eq!(usage_level(94.4), UsageLevel::Warning);
+    assert_eq!(usage_level(94.5), UsageLevel::Critical);
     assert_eq!(usage_level(100.0), UsageLevel::Critical);
 }
 

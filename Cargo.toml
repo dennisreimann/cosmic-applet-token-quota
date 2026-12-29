@@ -1,6 +1,6 @@
 [package]
 name = "cosmic-applet-token-quota"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 description = "COSMIC panel applet showing AI coding-plan quota usage"
 
@@ -18,7 +18,7 @@ libcosmic = { git = "https://github.com/pop-os/libcosmic", rev = "c3ced76094376b
     "winit",
 ] }
 tokio = { version = "1", features = ["rt-multi-thread", "time", "macros"] }
-reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+reqwest = { version = "0.13", features = ["json", "rustls"], default-features = false }
 bytes = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -49,7 +49,7 @@ cosmic-settings-daemon = { path = "vendor/cosmic-settings-daemon" }
 switcheroo-control = { path = "vendor/switcheroo-control" }
 
 [dev-dependencies]
-httpmock = "0.7"
+httpmock = "0.9"
 tempfile = "3"
 
 [profile.dev]

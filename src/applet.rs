@@ -67,7 +67,7 @@ fn level_color(level: UsageLevel) -> Option<cosmic::iced::Color> {
     let theme = binding.cosmic();
     match level {
         UsageLevel::Normal => None,
-        UsageLevel::Warning => Some(theme.warning.base.into()),
+        UsageLevel::Warning => Some(theme.palette.accent_yellow.into()),
         UsageLevel::Critical => Some(theme.destructive.base.into()),
     }
 }

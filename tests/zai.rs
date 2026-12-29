@@ -106,7 +106,7 @@ async fn plain_auth_header_no_bearer() {
     let url = format!("{}/q", server.base_url());
     let snap = fetch_quota_at(&client, "zkey", &url).await.expect("ok");
     assert_eq!(snap.level.as_deref(), Some("lite"));
-    mock.assert_hits(1);
+    mock.assert_calls(1);
     // fetch_quota nutzt dieselbe Logik mit QUOTA_URL (ohne Netz-Call geprüft).
     let _ = fetch_quota;
 }
@@ -123,7 +123,7 @@ async fn auth_failure_is_api_error() {
     let err = fetch_quota_at(&client, "bad", &url).await.unwrap_err();
     assert!(!err.retryable);
     assert!(err.message.contains("1000"));
-    mock.assert_hits(1);
+    mock.assert_calls(1);
 }
 
 // === Live-Response (2026-11-25, echter Lite-Plan): Z.ai nennt die

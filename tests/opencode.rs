@@ -113,7 +113,7 @@ async fn sends_auth_header_and_parses() {
     let url = format!("{}/usage", server.base_url());
     let snap = fetch_quota_at(&client, "test-key", &url).await.expect("ok");
     assert_eq!(snap.percent_used_of(WindowKind::FiveHours), Some(58.0));
-    mock.assert_hits(1);
+    mock.assert_calls(1);
 }
 
 #[tokio::test]
@@ -128,7 +128,7 @@ async fn handles_401_without_retry() {
     let err = fetch_quota_at(&client, "bad", &url).await.unwrap_err();
     assert!(!err.retryable);
     assert!(err.message.contains("401"));
-    mock.assert_hits(1);
+    mock.assert_calls(1);
 }
 
 #[tokio::test]
@@ -143,5 +143,5 @@ async fn retries_once_on_500() {
     let err = fetch_quota_at(&client, "k", &url).await.unwrap_err();
     assert!(err.retryable);
     // 1 Versuch + 1 Retry = 2 Requests
-    mock.assert_hits(2);
+    mock.assert_calls(2);
 }

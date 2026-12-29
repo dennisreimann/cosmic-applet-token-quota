@@ -9,6 +9,16 @@ The **Unreleased** section accumulates changes as they land; its entries are
 used verbatim as release notes when cutting a new release (the section is
 then renamed to the new version and emptied).
 
+## [1.1.0] - 2026-12-29
+
+### Changed
+
+- Quota colors: percentages at 80 % and above are now shown in yellow,
+  and at 95 % and above in red (previously the warning color started at
+  80 % with a salmon/red tone and red only at 100 %).
+- Updated dependencies (including reqwest 0.13 and httpmock 0.9) and
+  refreshed the lockfile.
+
 ## 1.0.0
 
 ### Added

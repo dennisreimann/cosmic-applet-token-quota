@@ -21,7 +21,7 @@ settings window (separate binary, spawned from the popup).
   `ProviderWindow { kind: WindowKind, percent_used, reset_unix }`.
   `WindowKind`: FiveHours, Weekly, Monthly, McpMonthly. `percent_used` is
   the CONSUMED share (0–100); color logic (Normal/Warning ≥ 80/Critical
-  100) on the ROUNDED value. Panel shows only `in_panel()` kinds (MCP
+  95) on the ROUNDED value. Panel shows only `in_panel()` kinds (MCP
   excluded); letters: Weekly `W`, Monthly `M`, FiveHours unlabeled.
 - **Providers:** `src/providers/opencode.rs` (parser ported from the
   original applet) and `src/providers/zai.rs`. Each offers
