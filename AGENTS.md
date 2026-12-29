@@ -168,6 +168,12 @@ providers render as inactive (panel: skipped; popup: hint).
   `[patch.'https://github.com/pop-os/dbus-settings-bindings']` (path
   patches). Details in `vendor/*/README.md`.
 - Release: `cargo build --release` (10–15 min, iced/libcosmic are heavy).
+  Version bump in `Cargo.toml`, move CHANGELOG `## [Unreleased]` entries
+  under `## [X.Y.Z] - YYYY-MM-DD` (plus compare links), commit
+  `chore: release vX.Y.Z`, tag `vX.Y.Z`, push commit and tag. CI builds
+  the release archive (must include both the applet and `-settings`
+  binary, icon, desktop file, `install.sh`) and publishes the GitHub
+  release with the matching CHANGELOG section as release notes.
 - Install (user-local): `./install.sh` — binaries → `~/.local/bin`
   (applet + `-settings`), desktop entry →
   `~/.local/share/applications/net.d11n.CosmicTokenQuota.desktop`, icon
